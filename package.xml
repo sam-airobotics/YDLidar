@@ -6,7 +6,7 @@
   <description>
     Unified YDLIDAR ROS 2 package: bundles the YDLidar SDK and driver node for scanning and mapping.
   </description>
-  <maintainer email="support@ydlidar.com">YDLidar</maintainer>
+  <maintainer email="sampatwardhan1112@gmail.com">sam-airobotics</maintainer>
   <license>MIT</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
