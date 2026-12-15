@@ -17,6 +17,7 @@ def generate_launch_description():
     use_rviz = LaunchConfiguration('use_rviz')
     resolution = LaunchConfiguration('resolution')
     publish_period_sec = LaunchConfiguration('publish_period_sec')
+    launch_lidar = LaunchConfiguration('launch_lidar')
 
     use_sim_time = LaunchConfiguration('use_sim_time')
 
@@ -40,10 +41,15 @@ def generate_launch_description():
         'publish_period_sec',
         default_value='1.0',
         description='Occupancy grid publish period (s).')
+    launch_lidar_declare = DeclareLaunchArgument(
+        'launch_lidar',
+        default_value='true',
+        description='Launch ydlidar_launch.py alongside Cartographer (set false if already running).')
 
     lidar_launch = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(share_dir, 'launch', 'ydlidar_launch.py')),
         launch_arguments={'params_file': params_file}.items(),
+        condition=IfCondition(launch_lidar),
     )
 
     cartographer_node = Node(
@@ -82,6 +88,7 @@ def generate_launch_description():
         resolution_declare,
         publish_period_declare,
         use_sim_time_declare,
+        launch_lidar_declare,
         lidar_launch,
         cartographer_node,
         occupancy_grid_node,
